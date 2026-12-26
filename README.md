@@ -1,10 +1,10 @@
 # Badgepath
 
-See how many merged PRs, accepted answers and stars you need for your next GitHub achievement tier. Host your own progress card with GitHub Pages and a daily Actions workflow.
+See how many merged PRs, accepted answers and stars you need for your next GitHub achievement tier. Host your own progress card with GitHub Pages and an hourly Actions workflow.
 
 [**Try the dashboard**](https://kr1shhna.github.io/badgepath/) · [Download the example SVG](https://kr1shhna.github.io/badgepath/card.svg) · [Report a problem](https://github.com/kr1shhna/badgepath/issues)
 
-[![Badgepath daily progress for kr1shhna](https://kr1shhna.github.io/badgepath/card.svg)](https://kr1shhna.github.io/badgepath/)
+[![Badgepath hourly progress for kr1shhna](https://kr1shhna.github.io/badgepath/card.svg)](https://kr1shhna.github.io/badgepath/)
 
 ## Share a dashboard
 
@@ -23,7 +23,7 @@ Look up a username and choose **Share** to copy a [personalized link](https://kr
 3. Open **Actions**, enable workflows on the fork, then run **Refresh dashboard** on the default branch. Enable the scheduled workflow if prompted.
 4. Open the deployment URL in the completed run. Select **Copy Markdown** and paste it into your profile README.
 
-The job uses the built-in GitHub token and runs daily at 06:23 UTC. GitHub may cache the card or pause scheduled workflows on inactive forks. Run the workflow manually to refresh it.
+The job uses the built-in GitHub token and runs at 23 minutes past each hour (UTC). GitHub may cache the card or pause scheduled workflows on inactive forks. Run the workflow manually to refresh it.
 
 For a one-time card, search for a username in the demo and download the SVG. Save it beside your README as `badgepath.svg` and use **Copy Markdown**. This version omits accepted answers.
 

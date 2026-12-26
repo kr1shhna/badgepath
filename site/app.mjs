@@ -61,7 +61,7 @@ function render(data) {
   const hosted=data===home
   const src=hosted?new URL('card.svg',location.href).href:'./badgepath.svg'
   markdown=`[![GitHub progress for @${login}](${src})](${links.profile})`
-  $('#hint').textContent=hosted?'The hosted card refreshes daily. Paste the Markdown into your README.':'Save the SVG beside your README as badgepath.svg, then paste the Markdown.'
+  $('#hint').textContent=hosted?'The hosted card refreshes hourly. Paste the Markdown into your README.':'Save the SVG beside your README as badgepath.svg, then paste the Markdown.'
   $('textarea').hidden=true
   $('#copy').textContent='Copy Markdown'
   $('section').hidden=false
@@ -100,7 +100,7 @@ $('form').onsubmit=e=>{e.preventDefault();lookup($('#login').value)}
 try{
   const response=await fetch('profile.json')
   if(response.ok) home=await response.json()
-}catch{ /* Direct lookups still work without the daily snapshot. */ }
+}catch{ /* Direct lookups still work without the hourly snapshot. */ }
 if(!current){
   const requested=new URLSearchParams(location.search).get('user')
   if(requested!==null){
