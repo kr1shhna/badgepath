@@ -21,3 +21,10 @@ test('daily SVG reports next tier even at a threshold',()=>{
   for(const value of ['16 / 128','2 / 8','128 / 512']) assert.ok(svg.includes(value))
   assert.doesNotMatch(svg,/undefined|NaN|Infinity/)
 })
+
+test('card embeds the three pixel badges without remote assets',()=>{
+  const svg=card({login:'a'.repeat(39),counts:[17,null,0]})
+  assert.equal(svg.match(/shape-rendering="crispEdges"/g)?.length,3)
+  assert.doesNotMatch(svg,/href=|undefined|NaN/)
+  assert.match(svg,/Unavailable/)
+})

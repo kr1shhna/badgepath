@@ -1,31 +1,41 @@
 import {card,checkLogin,tracks,progress} from './model.mjs'
 const $ = selector => document.querySelector(selector)
 const repo = 'https://github.com/kr1shhna/badgepath'
-const paths = [
-  'M7 9v14M25 23V12q0-5-5-5h-4m4-4-4 4 4 4 M10 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M10 26a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M28 26a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
-  'M16 7C16 1 7 2 8 9C2 9 2 17 5 18C1 24 9 30 12 27Q16 29 16 24V7C16 1 25 2 24 9C30 9 30 17 27 18C31 24 23 30 20 27Q16 29 16 24 M8 9q0 4 3 4M24 9q0 4-3 4M5 18q5-1 5 4M27 18q-5-1-5 4',
-  'M16 2l4.5 9 10 1.5-7.2 7 1.7 10-9-4.8-9 4.8 1.7-10-7.2-7 10-1.5Z'
-]
+import {sprite} from './pixels.mjs'
+$('#preview').onclick=()=>$('dialog').showModal()
 let home, markdown, current, url
 function render(data) {
   const {login,counts}=data
   const svg=card(data)
+  $('#avatar').src='https://github.com/'+login+'.png?size=80'
   $('#account').textContent='@'+login+' ↗'
   $('#account').href='https://github.com/'+login+'?tab=achievements'
   $('#stamp').textContent='Public estimates · '+new Date(data.updated).toLocaleString()
   $('#tracks').innerHTML=tracks.map(([name,label,goals,color],i)=>{
     const n=counts[i], p=n===null?null:progress(n,goals)
-    return `<article style="--c:${color}"><div class="row">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="${paths[i]}"/></svg>
-      <em>${p?['NEXT · BASE','NEXT · ×2','NEXT · ×3','NEXT · ×4','MAX'][p.tier]:'GRAPHQL'}</em></div>
-      <h2>${name}</h2><p>${label}</p>
-      <div class="count">${p?n+' / '+p.target:'—'}</div>
-      <div class="track"><div style="width:${p?.percent??0}%"></div></div>
-      <p>${p?(p.remaining?p.remaining+' to next tier':'Highest tier reached'):'Available on your own dashboard'}</p></article>`
+    const levels=['Base','Bronze','Silver','Gold']
+    const tag = !p ? 'No data' : p.tier ? levels[p.tier-1] + (p.tier>1?' ×'+p.tier:'') : 'Locked'
+    return `<article style="--c:${color}">
+      <div class="art">
+        <em>${tag}</em>
+        <svg viewBox="0 0 24 24" aria-hidden="true">${sprite(i)}</svg>
+      </div>
+      <div class="info">
+        <h2>${name}</h2><p>${label}</p>
+        <div class="row"><b>${p?n:'—'} <span>${p?'/ '+p.target:''}</span></b>
+        <small>${p?(p.remaining?levels[p.tier]+' next':'Max tier'):'GraphQL only'}</small></div>
+        <div class="track"><div style="width:${p?.percent??0}%"></div></div>
+        <details><summary>${p?(p.remaining?p.remaining+' to go':'All tiers reached'):'How to track answers'}</summary>
+        ${!p?'<p>Use <a href="'+repo+'#publish-your-own-card">your own dashboard</a> for accepted answers.</p>':''}
+        ${goals.map((goal,j)=>`<div class="row"><span>${levels[j]}</span><span>${p && n>=goal?'✓ ':''}${goal}</span></div>`).join('')}
+        </details>
+      </div>
+    </article>`
   }).join('')
   if(url) URL.revokeObjectURL(url)
   url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}))
   $('#download').href=url
+  $('#example').src=url
   const hosted=data===home
   const src=hosted?new URL('card.svg',location.href).href:'./badgepath.svg'
   markdown=`[![GitHub progress for @${login}](${src})](${repo})`
