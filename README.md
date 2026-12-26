@@ -1,0 +1,42 @@
+# Badgepath
+
+See how many merged PRs, accepted answers and stars you need for your next GitHub achievement tier. Host your own progress card with GitHub Pages and a daily Actions workflow.
+
+[**Try the dashboard**](https://kr1shhna.github.io/badgepath/) · [Download the example SVG](https://kr1shhna.github.io/badgepath/card.svg) · [Report a problem](https://github.com/kr1shhna/badgepath/issues)
+
+[![Badgepath daily progress for kr1shhna](https://kr1shhna.github.io/badgepath/card.svg)](https://kr1shhna.github.io/badgepath/)
+
+## Publish your own card
+
+1. [Fork Badgepath](https://github.com/kr1shhna/badgepath/fork) to your personal account. Keep the fork public.
+2. Under **Settings → Pages**, choose **GitHub Actions** as the source.
+3. Open **Actions**, enable workflows on the fork, then run **Refresh dashboard** on the default branch. Enable the scheduled workflow if prompted.
+4. Open the deployment URL in the completed run. Select **Copy Markdown** and paste it into your profile README.
+
+The job uses the built-in GitHub token and runs daily at 06:23 UTC. GitHub may cache the card or pause scheduled workflows on inactive forks. Run the workflow manually to refresh it.
+
+For a one-time card, search for a username in the demo and download the SVG. Save it beside your README as `badgepath.svg` and use **Copy Markdown**. This version omits accepted answers.
+
+## What counts?
+
+| Track | Public activity | Tier thresholds |
+| --- | --- | --- |
+| Pull Shark | Merged PRs you authored | 2 / 16 / 128 / 1,024 |
+| Galaxy Brain | Your GitHub Discussions comments marked as answers | 2 / 8 / 16 / 32 |
+| Starstruck | Current stars on your most-starred public non-fork repository | 16 / 128 / 512 / 4,096 |
+
+These are [community estimates](https://github.com/Schweinepriester/github-profile-achievements). GitHub awards the actual badges. Private work, search indexing, repository transfers and changing star counts can make your profile differ.
+
+The scheduled build uses GitHub GraphQL. It publishes a username, timestamp, three counts and the rendered card. Browser searches send usernames directly to GitHub's public REST API and can hit unauthenticated rate limits. There is no analytics service or token field.
+
+## Run locally
+
+Use Node.js 22 or newer, the authenticated GitHub CLI and Python 3 for the preview server. No npm install is needed.
+
+```sh
+node --test
+node build.mjs YOUR_GITHUB_LOGIN
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site
+```
+
+Open http://127.0.0.1:8000/. Generated files stay out of git. To suggest a change, include a small test or a reproducible example.

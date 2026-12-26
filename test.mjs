@@ -16,3 +16,8 @@ test('login validation and unavailable count',()=>{
   for(const name of ['','a--b','a-','a/b','a'.repeat(40),'<script>']) assert.throws(()=>checkLogin(name))
   assert.match(card({login:'a-b',counts:[0,null,16]}),/Unavailable/)
 })
+test('daily SVG reports next tier even at a threshold',()=>{
+  const svg=card({login:'octocat',counts:[16,2,128]})
+  for(const value of ['16 / 128','2 / 8','128 / 512']) assert.ok(svg.includes(value))
+  assert.doesNotMatch(svg,/undefined|NaN|Infinity/)
+})

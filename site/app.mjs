@@ -17,7 +17,7 @@ function render(data) {
     const n=counts[i], p=n===null?null:progress(n,goals)
     return `<article style="--c:${color}"><div class="row">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="${paths[i]}"/></svg>
-      <em>${p?['BASE','×2','×3','×4','MAX'][p.tier]:'GRAPHQL'}</em></div>
+      <em>${p?['NEXT · BASE','NEXT · ×2','NEXT · ×3','NEXT · ×4','MAX'][p.tier]:'GRAPHQL'}</em></div>
       <h2>${name}</h2><p>${label}</p>
       <div class="count">${p?n+' / '+p.target:'—'}</div>
       <div class="track"><div style="width:${p?.percent??0}%"></div></div>
