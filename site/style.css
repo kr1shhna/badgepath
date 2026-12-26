@@ -89,3 +89,5 @@ dialog::backdrop{background:#000b}
   h1{font-size:8.3vw;max-width:58%}
   .hero:before{left:49%}
 }
+#privacy{font-size:12px;max-width:min(500px,55%);margin:10px 0 0}
+@media(max-width:780px){#privacy{max-width:none}.hero:before{bottom:112px}}
