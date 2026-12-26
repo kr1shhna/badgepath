@@ -6,6 +6,12 @@ See how many merged PRs, accepted answers and stars you need for your next GitHu
 
 [![Badgepath daily progress for kr1shhna](https://kr1shhna.github.io/badgepath/card.svg)](https://kr1shhna.github.io/badgepath/)
 
+## Watch the 18-second demo
+
+[![Enter a username, expand Pull Shark tiers, preview the card and copy the Markdown](docs/demo.gif)](https://kr1shhna.github.io/badgepath/)
+
+[Download the MP4](https://github.com/kr1shhna/badgepath/releases/download/v1.0.0/badgepath.mp4)
+
 ## Publish your own card
 
 1. [Fork Badgepath](https://github.com/kr1shhna/badgepath/fork) to your personal account. Keep the fork public.
