@@ -28,3 +28,12 @@ test('card embeds the three pixel badges without remote assets',()=>{
   assert.doesNotMatch(svg,/href=|undefined|NaN/)
   assert.match(svg,/Unavailable/)
 })
+
+import {shareLinks} from './site/model.mjs'
+test('share links preserve fork paths and discard unrelated query data',()=>{
+  const links=shareLinks('https://example.org/fork/?user=old&token=hidden#part','a-b')
+  assert.equal(links.profile,'https://example.org/fork/?user=a-b')
+  for(const dest of [links.x,links.linkedin])
+    assert.equal(new URL(dest).searchParams.get('url'),links.profile)
+  assert.throws(()=>shareLinks(links.profile,'a&user=b'))
+})

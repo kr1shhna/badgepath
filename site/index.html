@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Badgepath · GitHub achievement tracker</title>
 <meta name="description" content="Check public GitHub milestones and build a progress card for your README.">
@@ -14,7 +15,7 @@
 <p id="privacy">Searches go directly to GitHub. Badgepath uses public data and saves no search history.</p></div>
 <p id="status" role="status">Loading public activity…</p>
 <section hidden>
-<div class="profile"><img id="avatar" alt="" width="32" height="32"><a id="account"></a><span id="stamp"></span></div>
+<div class="profile"><img id="avatar" alt="" width="32" height="32"><a id="account"></a><span id="stamp"></span><button id="share" aria-haspopup="dialog">Share ↗</button></div>
 <div id="tracks"></div>
 <div class="tools"><button id="preview">Preview README card</button><a id="download" download="badgepath.svg">Download SVG ↓</a><button id="copy">Copy Markdown</button></div>
 <p id="hint"></p>
@@ -24,6 +25,16 @@
 <p>Badgepath estimates tiers using <a href="https://github.com/Schweinepriester/github-profile-achievements">community milestones</a>. Select your username to check official badges. Private work, transferred repositories, lost stars and search delays can change the counts.</p>
 <p>The daily dashboard uses GitHub GraphQL. Other lookups go directly to GitHub’s public REST API, which doesn’t provide the same accepted-answer count. To track answers and host your own card, <a href="https://github.com/kr1shhna/badgepath#publish-your-own-card">set up your own dashboard</a>.</p></details>
 <dialog aria-label="README card preview"><form method="dialog"><button>Close ×</button></form><img id="example" alt="README card with your GitHub activity"></dialog>
+<dialog id="sharing" aria-labelledby="share-title">
+<form method="dialog"><button aria-label="Close sharing">Close ×</button></form>
+<h2 id="share-title">Share progress</h2>
+<p>Anyone with the link can see this username and its public estimates.</p>
+<input id="personal" aria-label="Profile link" readonly>
+<div class="actions"><button id="copy-link">Copy link</button>
+<a id="share-x" target="_blank" rel="noopener noreferrer">Post on X ↗</a>
+<a id="share-in" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+<p id="copy-status" role="status"></p>
+</dialog>
 </main>
 <script type="module" src="app.mjs"></script>
 </html>

@@ -91,3 +91,12 @@ dialog::backdrop{background:#000b}
 }
 #privacy{font-size:12px;max-width:min(500px,55%);margin:10px 0 0}
 @media(max-width:780px){#privacy{max-width:none}.hero:before{bottom:112px}}
+#share{color:var(--lime);padding:7px 14px}
+#sharing{max-width:500px;padding:22px}
+#sharing h2{overflow-wrap:anywhere}
+#personal{width:100%;padding:12px;border:1px solid #535862;border-radius:8px;font-size:14px}
+#personal:focus{outline:2px solid var(--lime)}
+.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:18px}
+#copy-link{color:#101215;background:var(--lime)}
+#copy-status{margin-bottom:0;color:var(--lime)}
+@media(max-width:780px){#stamp{order:3}#share{margin-left:auto}}

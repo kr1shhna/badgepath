@@ -1,12 +1,34 @@
-import {card,checkLogin,tracks,progress} from './model.mjs'
+import {card,checkLogin,tracks,progress,shareLinks} from './model.mjs'
 const $ = selector => document.querySelector(selector)
-const repo = 'https://github.com/kr1shhna/badgepath'
 import {sprite} from './pixels.mjs'
 $('#preview').onclick=()=>$('dialog').showModal()
+const repo = 'https://github.com/kr1shhna/badgepath'
+$('#share').onclick=()=>{
+  $('#copy-status').textContent=''
+  $('#sharing').showModal()
+}
+$('#copy-link').onclick=async()=>{
+  const field=$('#personal')
+  try{
+    await navigator.clipboard.writeText(field.value)
+    $('#copy-status').textContent='Link copied ✓'
+  }catch{
+    field.focus()
+    field.select()
+    $('#copy-status').textContent='Copy the selected link manually.'
+  }
+}
 let home, markdown, current, url
 function render(data) {
   const {login,counts}=data
   const svg=card(data)
+  const links=shareLinks(location.href,login)
+  $('#personal').value=links.profile
+  $('#share-title').textContent='Share @'+login
+  $('#share-x').href=links.x
+  $('#share-in').href=links.linkedin
+  if(location.search.includes('user=') && new URLSearchParams(location.search).get('user')!==login)
+    history.replaceState(null,'',location.pathname)
   $('#avatar').src='https://github.com/'+login+'.png?size=80'
   $('#account').textContent='@'+login+' ↗'
   $('#account').href='https://github.com/'+login+'?tab=achievements'
@@ -38,7 +60,7 @@ function render(data) {
   $('#example').src=url
   const hosted=data===home
   const src=hosted?new URL('card.svg',location.href).href:'./badgepath.svg'
-  markdown=`[![GitHub progress for @${login}](${src})](${repo})`
+  markdown=`[![GitHub progress for @${login}](${src})](${links.profile})`
   $('#hint').textContent=hosted?'The hosted card refreshes daily. Paste the Markdown into your README.':'Save the SVG beside your README as badgepath.svg, then paste the Markdown.'
   $('textarea').hidden=true
   $('#copy').textContent='Copy Markdown'
@@ -76,6 +98,16 @@ $('#copy').onclick=async()=>{
 }
 $('form').onsubmit=e=>{e.preventDefault();lookup($('#login').value)}
 try{
-  home=await (await fetch('profile.json')).json()
-  if(!current){$('#login').value=home.login;render(home)}
-}catch{if(!current) $('#status').textContent='Snapshot unavailable. Enter a username to look it up.'}
+  const response=await fetch('profile.json')
+  if(response.ok) home=await response.json()
+}catch{ /* Direct lookups still work without the daily snapshot. */ }
+if(!current){
+  const requested=new URLSearchParams(location.search).get('user')
+  if(requested!==null){
+    $('#login').value=requested
+    await lookup(requested)
+  }else if(home){
+    $('#login').value=home.login
+    render(home)
+  }else $('#status').textContent='Snapshot unavailable. Enter a username to look it up.'
+}

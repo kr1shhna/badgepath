@@ -40,3 +40,16 @@ export function card({login, counts}) {
   ${rows.join('\n')}
   </svg>`
 }
+
+export function shareLinks(base, login) {
+  const page = new URL(base)
+  page.search = ''
+  page.hash = ''
+  page.searchParams.set('user', checkLogin(login))
+  const x = new URL('https://twitter.com/intent/tweet')
+  x.searchParams.set('text', 'GitHub achievement progress for @' + login + ' on Badgepath')
+  x.searchParams.set('url', page.href)
+  const linkedin = new URL('https://www.linkedin.com/sharing/share-offsite/')
+  linkedin.searchParams.set('url', page.href)
+  return {profile:page.href, x:x.href, linkedin:linkedin.href}
+}
