@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badgepath · GitHub achievement tracker</title>
+<meta name="description" content="Check public GitHub milestones and build a progress card for your README.">
+<link rel="stylesheet" href="style.css">
+<header><strong><span>✦</span> Badgepath</strong><a href="https://github.com/kr1shhna/badgepath">☆ Star on GitHub ↗</a></header>
+<main>
+<small>GITHUB ACHIEVEMENTS</small>
+<h1>Track your next milestone.</h1>
+<form><label for="login">@</label><input id="login" placeholder="GitHub username" required maxlength="39" aria-label="GitHub username" autocapitalize="off" spellcheck="false"><button>Check progress →</button></form>
+<p id="status" role="status">Loading public activity…</p>
+<section hidden>
+<div class="profile"><a id="account"></a><span id="stamp"></span></div>
+<div id="tracks"></div>
+<div class="tools"><b>README card</b><a id="download" download="badgepath.svg">Download SVG ↓</a><button id="copy">Copy Markdown</button></div>
+<p id="hint"></p>
+<textarea hidden readonly aria-label="Card Markdown"></textarea>
+</section>
+<details><summary>How are the numbers calculated?</summary>
+<p>Badgepath estimates tiers using <a href="https://github.com/Schweinepriester/github-profile-achievements">community milestones</a>. Select your username to check official badges. Private work, transferred repositories, lost stars and search delays can change the counts.</p>
+<p>The daily dashboard uses GitHub GraphQL. Other lookups go directly to GitHub’s public REST API, which doesn’t provide the same accepted-answer count. To track answers and host your own card, <a href="https://github.com/kr1shhna/badgepath#publish-your-own-card">set up your own dashboard</a>.</p></details>
+</main>
+<script type="module" src="app.mjs"></script>
+</html>
