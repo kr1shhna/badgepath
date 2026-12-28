@@ -18,6 +18,7 @@ $('#copy-link').onclick=async()=>{
     $('#copy-status').textContent='Copy the selected link manually.'
   }
 }
+let hostedProfiles=[]
 let home, markdown, current, url
 function render(data) {
   const {login,counts}=data
@@ -58,12 +59,14 @@ function render(data) {
   url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}))
   $('#download').href=url
   $('#example').src=url
-  const hosted=data===home
-  const src=hosted?new URL('card.svg',location.href).href:'./badgepath.svg'
+  const hosted=data===home || hostedProfiles.includes(data)
+  const path=data===home?'card.svg':'cards/'+login.toLowerCase()+'.svg'
+  $('#signup').hidden=hosted
+  const src=hosted?new URL(path,location.href).href:'./badgepath.svg'
   markdown=`[![GitHub progress for @${login}](${src})](${links.profile})`
   $('#hint').textContent=hosted?'The hosted card refreshes hourly. Paste the Markdown into your README.':'Save the SVG beside your README as badgepath.svg, then paste the Markdown.'
   $('textarea').hidden=true
-  $('#copy').textContent='Copy Markdown'
+  $('#copy').textContent=hosted?'Copy Markdown':'Copy local Markdown'
   $('section').hidden=false
   $('#status').textContent=''
 }
@@ -83,6 +86,8 @@ async function lookup(value){
   try{
     const login=checkLogin(value.trim().replace(/^@/,''))
     if(login.toLowerCase()===home?.login.toLowerCase()) return render(home)
+    const saved=hostedProfiles.find(item=>item.login.toLowerCase()===login.toLowerCase())
+    if(saved) return render(saved)
     const user=await api('users/'+login,signal)
     if(user.type!=='User') throw Error('Enter a personal GitHub account.')
     const [prs,repos]=await Promise.all([
@@ -101,6 +106,12 @@ try{
   const response=await fetch('profile.json')
   if(response.ok) home=await response.json()
 }catch{ /* Direct lookups still work without the hourly snapshot. */ }
+if(location.hostname==='kr1shhna.github.io'){
+  try {
+    const result=await fetch('hosted.json',{cache:'no-cache'})
+    if(result.ok) hostedProfiles=await result.json()
+  } catch { /* Public lookups still work. */ }
+}
 if(!current){
   const requested=new URLSearchParams(location.search).get('user')
   if(requested!==null){

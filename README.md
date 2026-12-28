@@ -18,6 +18,16 @@ Look up a username and choose **Share** to copy a [personalized link](https://kr
 
 ## Publish your own card
 
+### Hosted card without a fork
+
+1. Add 👍 to the [signup post](https://github.com/kr1shhna/badgepath/issues/1) from your own GitHub account.
+2. After the next successful hourly refresh, reload the [dashboard](https://kr1shhna.github.io/badgepath/) and search for your username.
+3. Choose **Copy Markdown** and paste into your profile README. The card links to your dashboard. If you see **Copy local Markdown**, the hosted version isn't ready yet.
+
+The first 25 active personal accounts get a public SVG and JSON snapshot. Remove your 👍 to opt out on the next successful refresh. GitHub may cache older images. A failed profile lookup or more than 500 answers can leave a card unavailable for that run.
+
+### Self-host with GitHub Pages
+
 1. [Fork Badgepath](https://github.com/kr1shhna/badgepath/fork) to your personal account. Keep the fork public.
 2. Under **Settings → Pages**, choose **GitHub Actions** as the source.
 3. Open **Actions**, enable workflows on the fork, then run **Refresh dashboard** on the default branch. Enable the scheduled workflow if prompted.
@@ -25,7 +35,7 @@ Look up a username and choose **Share** to copy a [personalized link](https://kr
 
 The job uses the built-in GitHub token and runs at 23 minutes past each hour (UTC). GitHub may cache the card or pause scheduled workflows on inactive forks. Run the workflow manually to refresh it.
 
-For a one-time card, search for a username in the demo and download the SVG. Save it beside your README as `badgepath.svg` and use **Copy Markdown**. This version omits accepted answers.
+For a one-time card, search for a username in the demo and download the SVG. Save it beside your README as `badgepath.svg` and use **Copy local Markdown**. This version omits accepted answers.
 
 ## What counts?
 

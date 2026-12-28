@@ -37,3 +37,11 @@ test('share links preserve fork paths and discard unrelated query data',()=>{
     assert.equal(new URL(dest).searchParams.get('url'),links.profile)
   assert.throws(()=>shareLinks(links.profile,'a&user=b'))
 })
+
+import {subscribers} from './hosted.mjs'
+test('hosting only accepts distinct personal opt-ins and bounds hourly work',()=>{
+  const vote=(login,type='User',content='+1')=>({user:{login,type},content})
+  assert.deepEqual(subscribers([vote('Owner'),vote('a','Bot'),vote('b','User','heart'),
+    vote('../bad'),vote('Ada'),vote('ada'),vote('bob')],'owner'),['ada','bob'])
+  assert.equal(subscribers(Array.from({length:30},(_,i)=>vote('u'+i)),'owner').length,25)
+})
