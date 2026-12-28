@@ -47,7 +47,7 @@ For a one-time card, search for a username in the demo and download the SVG. Sav
 
 These are [community estimates](https://github.com/Schweinepriester/github-profile-achievements). GitHub awards the actual badges. Private work, search indexing, repository transfers and changing star counts can make your profile differ.
 
-The scheduled build uses GitHub GraphQL. It publishes a username, timestamp, three counts and the rendered card. Browser searches send usernames directly to GitHub's public REST API and can hit unauthenticated rate limits. There is no analytics service or token field.
+The scheduled build counts merged PRs through public GitHub REST search and uses GraphQL for accepted answers and stars. It publishes a username, timestamp, three counts and the rendered card. Browser searches send usernames directly to GitHub's public REST API and can hit unauthenticated rate limits. There is no analytics service or token field.
 
 ## Run locally
 

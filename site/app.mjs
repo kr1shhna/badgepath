@@ -1,4 +1,4 @@
-import {card,checkLogin,tracks,progress,shareLinks} from './model.mjs'
+import {card,publicMergedPRs,checkLogin,tracks,progress,shareLinks} from './model.mjs'
 const $ = selector => document.querySelector(selector)
 import {sprite} from './pixels.mjs'
 $('#preview').onclick=()=>$('dialog').showModal()
@@ -91,10 +91,10 @@ async function lookup(value){
     const user=await api('users/'+login,signal)
     if(user.type!=='User') throw Error('Enter a personal GitHub account.')
     const [prs,repos]=await Promise.all([
-      api('search/issues?per_page=1&q='+encodeURIComponent('is:pr is:merged is:public author:'+login),signal),
+      publicMergedPRs(user.login,signal),
       api('search/repositories?per_page=1&sort=stars&order=desc&q='+encodeURIComponent('user:'+login+' fork:false'),signal)
     ])
-    if(!signal.aborted) render({login:user.login,updated:Date.now(),counts:[prs.total_count,null,repos.items[0]?.stargazers_count??0]})
+    if(!signal.aborted) render({login:user.login,updated:Date.now(),counts:[prs,null,repos.items[0]?.stargazers_count??0]})
   }catch(error){if(!signal.aborted) $('#status').textContent=error.message}
 }
 $('#copy').onclick=async()=>{

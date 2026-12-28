@@ -1,11 +1,11 @@
+import {setTimeout as delay} from 'node:timers/promises'
 import {execFileSync} from 'node:child_process'
 import {subscribers} from './hosted.mjs'
 import {mkdirSync,readdirSync,unlinkSync,writeFileSync} from 'node:fs'
-import {checkLogin,card} from './site/model.mjs'
+import {checkLogin,card,publicMergedPRs} from './site/model.mjs'
 
 const login = checkLogin(process.argv[2])
-const query = `query($login:String!, $filter:String!, $cursor:String) {
-  search(query:$filter,type:ISSUE){issueCount}
+const query = `query($login:String!, $cursor:String) {
   user(login:$login){
     login
     repositories(first:1,privacy:PUBLIC,isFork:false,ownerAffiliations:OWNER,orderBy:{field:STARGAZERS,direction:DESC}){
@@ -17,13 +17,13 @@ const query = `query($login:String!, $filter:String!, $cursor:String) {
     }
   }
 }`
-function profile(login, maxPages=Infinity) {
+let nextSearch=0
+async function profile(login, maxPages=Infinity) {
   let pages=0
   let cursor, data, answers = 0
   do {
     if (++pages>maxPages) throw Error('Too many pages')
-    const args = ['api','graphql','-f','query='+query,'-f','login='+login,
-      '-f',`filter=author:${login} is:pr is:merged is:public`]
+    const args = ['api','graphql','-f','query='+query,'-f','login='+login]
     if (cursor) args.push('-f','cursor='+cursor)
     const result = JSON.parse(execFileSync('gh',args,{encoding:'utf8',timeout:15000}))
     if (result.errors || !result.data?.user) throw Error('Cannot read GitHub profile')
@@ -32,10 +32,14 @@ function profile(login, maxPages=Infinity) {
     answers += page.nodes.filter(c => c.discussion.repository.visibility === 'PUBLIC').length
     cursor = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null
   } while (cursor)
+  // Keep public search below ten requests per minute across hosted cards.
+  if(Date.now()<nextSearch) await delay(nextSearch-Date.now())
+  nextSearch=Date.now()+6500
+  const merged=await publicMergedPRs(data.user.login,AbortSignal.timeout(15000))
   return {login:data.user.login, updated:new Date().toISOString(),
-    counts:[data.search.issueCount,answers,data.user.repositories.nodes[0]?.stargazerCount ?? 0]}
+    counts:[merged,answers,data.user.repositories.nodes[0]?.stargazerCount ?? 0]}
 }
-const snapshot=profile(login)
+const snapshot=await profile(login)
 const svg = card(snapshot)
 writeFileSync('site/profile.json', JSON.stringify(snapshot)+'\n')
 writeFileSync('site/card.svg',svg)
@@ -52,7 +56,7 @@ if(process.env.GITHUB_REPOSITORY==='kr1shhna/badgepath'){
   }
   for(const name of subscribers(reactions,login)){
     try {
-      const data=profile(name,5)
+      const data=await profile(name,5)
       if(data.login.toLowerCase()!==name) continue
       writeFileSync('site/cards/'+name+'.svg',card(data))
       hosted.push(data)

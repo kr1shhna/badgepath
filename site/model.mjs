@@ -53,3 +53,14 @@ export function shareLinks(base, login) {
   linkedin.searchParams.set('url', page.href)
   return {profile:page.href, x:x.href, linkedin:linkedin.href}
 }
+
+// Repository-scoped Actions tokens can hide PRs merged in other repositories.
+export async function publicMergedPRs(login, signal, request=fetch) {
+  const query=encodeURIComponent('is:pr is:merged is:public author:'+checkLogin(login))
+  const response=await request('https://api.github.com/search/issues?per_page=1&q='+query,{signal})
+  if(!response.ok) throw Error('GitHub search is unavailable or rate limited. Try again later.')
+  const {total_count,incomplete_results}=await response.json()
+  if(incomplete_results!==false || !Number.isSafeInteger(total_count) || total_count<0)
+    throw Error('GitHub returned incomplete search results. Try again.')
+  return total_count
+}

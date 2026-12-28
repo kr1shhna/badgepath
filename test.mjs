@@ -45,3 +45,17 @@ test('hosting only accepts distinct personal opt-ins and bounds hourly work',()=
     vote('../bad'),vote('Ada'),vote('ada'),vote('bob')],'owner'),['ada','bob'])
   assert.equal(subscribers(Array.from({length:30},(_,i)=>vote('u'+i)),'owner').length,25)
 })
+
+import {publicMergedPRs} from './site/model.mjs'
+test('public PR search counts across repositories without workflow credentials',async()=>{
+  const search=body=>publicMergedPRs('octocat',undefined,async(url,options)=>{
+    assert.equal(new URL(url).searchParams.get('q'),'is:pr is:merged is:public author:octocat')
+    assert.equal(options.headers,undefined)
+    return Response.json(body)
+  })
+  for(const total_count of [0,22,1025])
+    assert.equal(await search({total_count,incomplete_results:false}),total_count)
+  await assert.rejects(search({total_count:0,incomplete_results:true}),/incomplete/)
+  await assert.rejects(search({incomplete_results:false}),/incomplete/)
+  await assert.rejects(publicMergedPRs('octocat',undefined,async()=>new Response(null,{status:403})),/rate limited/)
+})
